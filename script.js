@@ -1,18 +1,44 @@
 const money = v => v.toLocaleString("pt-BR");
 
+const money = v => v.toLocaleString("pt-BR");
+
 function calcMuni(){
-  const d=+descMuni.value;
-  const f=fuzil.value*290;
-  const s=sub.value*250;
-  const p=pistola.value*150;
-  tf.innerText=money(f);
-  ts.innerText=money(s);
-  tp.innerText=money(p);
-  tm.innerText=money((f+s+p)*d);
-  cobre.innerText=((f+s+p)/100).toFixed(2);
-  aluminio.innerText=((f+s+p)/120).toFixed(2);
-  polvora.innerText=((f+s+p)/80).toFixed(2);
+  const d = +descMuni.value;
+
+  const qF = +fuzil.value || 0;
+  const qS = +sub.value || 0;
+  const qP = +pistola.value || 0;
+
+  // VALORES EM DINHEIRO
+  const f = qF * 290;
+  const s = qS * 250;
+  const p = qP * 150;
+
+  tf.innerText = money(f);
+  ts.innerText = money(s);
+  tp.innerText = money(p);
+  tm.innerText = money((f + s + p) * d);
+
+  // RECURSOS (SEM DESCONTO)
+  const totalCobre =
+    (qF * 30) +
+    (qS * 15) +
+    (qP * 15);
+
+  const totalAluminio =
+    (qF * 30) +
+    (qS * 15);
+
+  const totalPolvora =
+    (qF * 8) +
+    (qS * 5) +
+    (qP * 3);
+
+  cobre.innerText = totalCobre;
+  aluminio.innerText = totalAluminio;
+  polvora.innerText = totalPolvora;
 }
+
 
 function calcTec(){
   const q=tec9.value*105000*(+descTec.value);
