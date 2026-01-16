@@ -2,26 +2,134 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <title>Calculadora — Valores & Recursos</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="container">
-    <h1>Calculadora</h1>
+<h1>Calculadora — Valores & Recursos</h1>
 
-    <label>Valor Base</label>
-    <input type="number" id="base" placeholder="Digite o valor">
-
-    <label>Multiplicador</label>
-    <input type="number" id="mult" placeholder="Ex: 2">
-
-    <button onclick="calcular()">Calcular</button>
-
-    <div class="resultado" id="resultado">Resultado: 0</div>
+<!-- ================= MUNIÇÕES ================= -->
+<section class="box">
+  <div class="top">
+    <span>Desconto munições:</span>
+    <select id="descMuni">
+      <option value="1">Nenhum</option>
+      <option value="0.9">10%</option>
+      <option value="0.8">20%</option>
+    </select>
   </div>
 
-  <script src="script.js"></script>
+  <div class="cards">
+    <div class="card">
+      <h3>Fuzil</h3>
+      <p>R$ 290,00</p>
+      <input type="number" id="fuzil" value="0">
+    </div>
+    <div class="card">
+      <h3>Sub</h3>
+      <p>R$ 250,00</p>
+      <input type="number" id="sub" value="0">
+    </div>
+    <div class="card">
+      <h3>Pistola</h3>
+      <p>R$ 150,00</p>
+      <input type="number" id="pistola" value="0">
+    </div>
+  </div>
+
+  <h4>Recursos</h4>
+  <div class="resources">
+    <div>Cobres <span id="cobre">0.00</span></div>
+    <div>Alumínios <span id="aluminio">0.00</span></div>
+    <div>Pólvoras <span id="polvora">0.00</span></div>
+  </div>
+
+  <div class="totals">
+    <span>Fuzil: R$ <b id="tf">0,00</b></span>
+    <span>Sub: R$ <b id="ts">0,00</b></span>
+    <span>Pistola: R$ <b id="tp">0,00</b></span>
+    <span>Total: R$ <b id="tm">0,00</b></span>
+  </div>
+
+  <div class="actions">
+    <button onclick="calcMuni()">Calcular</button>
+    <button class="sec" onclick="reset()">Limpar</button>
+  </div>
+</section>
+
+<!-- ================= TEC-9 ================= -->
+<section class="box">
+  <div class="top">
+    <span>Desconto Tec-9:</span>
+    <select id="descTec">
+      <option value="1">Nenhum</option>
+      <option value="0.9">10%</option>
+    </select>
+  </div>
+
+  <div class="card center">
+    <h3>Tec-9</h3>
+    <p>R$ 105.000,00</p>
+    <input type="number" id="tec9" value="0">
+  </div>
+
+  <h4>Recursos</h4>
+  <div class="resources grid2">
+    <div>Cobres <span id="tcobre">0</span></div>
+    <div>Alumínios <span id="taluminio">0</span></div>
+    <div>Plástico <span id="tplastico">0</span></div>
+    <div>Vidro <span id="tvidro">0</span></div>
+    <div>Borracha <span id="tborracha">0</span></div>
+    <div>Engrenagem <span id="teng">0</span></div>
+    <div>Peças arma <span id="tpeca">0</span></div>
+    <div>Corpo de sub <span id="tcorpo">0</span></div>
+  </div>
+
+  <div class="totalbox">Total valor: R$ <b id="tt">0,00</b></div>
+
+  <div class="actions">
+    <button onclick="calcTec()">Calcular</button>
+    <button class="sec" onclick="reset()">Limpar</button>
+  </div>
+</section>
+
+<!-- ================= PRODUTOS ================= -->
+<section class="box">
+  <h2>Produtos</h2>
+
+  <div class="top">
+    <span>Desconto Produtos:</span>
+    <select id="descProd">
+      <option value="1">Nenhum</option>
+      <option value="0.9">10%</option>
+    </select>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h3>Meta</h3><p>R$ 350,00</p><input id="meta" type="number" value="0"></div>
+    <div class="card"><h3>Coca</h3><p>R$ 350,00</p><input id="coca" type="number" value="0"></div>
+    <div class="card"><h3>Pacote de coca</h3><p>R$ 390,00</p><input id="pcoca" type="number" value="0"></div>
+    <div class="card"><h3>Pacote de Cannabis</h3><p>R$ 455,00</p><input id="pcann" type="number" value="0"></div>
+    <div class="card"><h3>Seringa</h3><p>R$ 1.500,00</p><input id="seringa" type="number" value="0"></div>
+  </div>
+
+  <div class="actions">
+    <button onclick="calcProd()">Calcular Produtos</button>
+    <button class="sec" onclick="reset()">Limpar Produtos</button>
+  </div>
+
+  <div class="totals">
+    <span>Meta: R$ <b id="tm1">0,00</b></span>
+    <span>Coca: R$ <b id="tc1">0,00</b></span>
+    <span>Pct: R$ <b id="tp1">0,00</b></span>
+    <span>Pct Cannabis: R$ <b id="tpc1">0,00</b></span>
+    <span>Seringa: R$ <b id="ts1">0,00</b></span>
+    <span>Total: R$ <b id="tprod">0,00</b></span>
+  </div>
+</section>
+
+<script src="script.js"></script>
 </body>
 </html>
